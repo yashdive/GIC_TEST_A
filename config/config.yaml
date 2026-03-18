@@ -1,0 +1,35 @@
+project:
+  name: building_type_pipeline
+  current_year: 2026
+
+labels:
+  - single_family
+  - apartment_condo
+  - commercial
+  - mixed_use
+  - empty_land
+  - unknown
+
+quality:
+  image_size: [224, 224]
+  blur_threshold: 100.0
+
+models:
+  clip:
+    model_name: ViT-B-32
+    pretrained: laion2b_s34b_b79k
+  detector:
+    model_config: GroundingDINO_SwinT_OGC.py
+    weights_url: https://huggingface.co/ShilongLiu/GroundingDINO/resolve/main/groundingdino_swint_ogc.pth
+    confidence_threshold: 0.3
+  ocr:
+    languages: [en]
+    min_confidence: 0.2
+
+reasoning:
+  clip_prior_scale: 1.0
+
+aggregation:
+  temporal_decay: 0.15
+  recency_window: 3
+  recency_bonus: 1.5

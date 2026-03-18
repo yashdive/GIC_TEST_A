@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gic-building-type-pipeline"
+version = "0.1.0"
+description = "Modular research/production pipeline for building type prediction from street-view imagery"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=2.2",
+  "pandas>=2.2",
+  "Pillow>=10.4",
+  "opencv-python>=4.10",
+  "PyYAML>=6.0",
+  "tqdm>=4.66",
+]
+
+[project.scripts]
+buildingclassifier = "run_pipeline:main"
+
+[project.optional-dependencies]
+gpu = [
+  "torch==2.4.1",
+  "open_clip_torch==2.26.1",
+  "easyocr==1.7.2",
+  "groundingdino-py==0.4.0",
+  "transformers==4.44.2",
+  "tokenizers==0.19.1",
+  "ultralytics==8.2.90",
+]
+dev = [
+  "ruff==0.6.8",
+  "mypy==1.11.2",
+  "black==24.3.0",
+  "isort==5.13.2",
+]
+test = [
+  "pytest==8.3.3",
+  "pytest-mock==3.14.0",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["buildingclassifier*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+extraPaths = ["src", "."]
+reportMissingModuleSource = "none"
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+skip_glob = ["*.eggs/*", ".venv/*"]
+known_first_party = ["buildingclassifier"]
