@@ -19,8 +19,6 @@ filelock==3.25.2
 fonttools==4.62.1
 fsspec==2026.2.0
 ftfy==6.3.1
-# Editable install with no version control (gic-building-type-pipeline==0.1.0)
--e /Users/yashdive/Desktop/NCSU/NCSU Projects/GIC_test_A
 groundingdino-py==0.4.0
 h11==0.16.0
 hf-xet==1.4.2

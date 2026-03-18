@@ -20,7 +20,7 @@ pip install -e ".[dev]"
 
 ```bash
 python run_pipeline.py \
-	--data ./src/data/data \
+	--data ./src/data/tiny_gsv_dataset \
 	--output ./outputs 
 ```
 
