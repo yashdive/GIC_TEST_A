@@ -1,4 +1,4 @@
-# Building Type Classifier Pipeline
+# Building Type Classifier 
 
 ## Installation
 
